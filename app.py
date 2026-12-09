@@ -49,7 +49,7 @@ else:
     score = 98
     bar_color = "#2ECC71"
 
-col1, col2 = st.columns([1, 1])
+col1, col2 = st.columns(2)
 
 with col1:
     st.subheader("📊 Security Analysis")
@@ -71,12 +71,15 @@ with col2:
         title={'text': "Security Score (out of 100)", 'font': {'color': 'white'}},
         number={'font': {'color': 'white'}},
         gauge={
-            'axis': {'range':, 'tickcolor': "white"},
+            'axis': {'range': list((0, 100)), 'tickcolor': "white"},
             'bar': {'color': bar_color},
             'bgcolor': "rgba(255,255,255,0.1)",
             'steps': [
-                {'range':, 'color': "rgba(255, 75, 75, 0.2)"},
-                {'range':, 'color': "rgba(244, 208, 63, 0.2)"},
-                {'range':, 'color': "rgba(46, 204, 113, 0.2)"}
+                {'range': list((0, 40)), 'color': "rgba(255, 75, 75, 0.2)"},
+                {'range': list((40, 75)), 'color': "rgba(244, 208, 63, 0.2)"},
+                {'range': list((75, 100)), 'color': "rgba(46, 204, 113, 0.2)"}
             ]
         }
+    ))
+    fig.update_layout(paper_bgcolor='rgba(0,0,0,0)', font=dict(color="white"), height=380)
+    st.plotly_chart(fig, use_container_width=True)
