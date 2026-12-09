@@ -80,6 +80,3 @@ with col2:
                 {'range':, 'color': "rgba(46, 204, 113, 0.2)"}
             ]
         }
-    ))
-    fig.update_layout(paper_bgcolor='rgba(0,0,0,0)', font=dict(color="white"), height=380)
-    st.plotly_chart(fig, use_container_width=True)
